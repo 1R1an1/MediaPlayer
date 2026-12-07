@@ -3,6 +3,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -60,7 +61,34 @@ public partial class MainWindow : Window
                 ShowPlaylist();
         };
         _keys.Quit = Close;
+        _keys.SavePlaylist += async () =>
+        {
+            var files = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Save playlist",
+                DefaultExtension = "m3u8",
+                SuggestedFileName = "playlist.m3u8",
+            });
 
+            if (files == null) return;
+            File.WriteAllText(files.Path.LocalPath, string.Join('\n', _playlist.Items.Select(i => i.Path)), Encoding.UTF8);
+        };
+        _keys.LoadPlaylist += async () =>
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Open playlist",
+                AllowMultiple = false,
+                FileTypeFilter =
+            [
+                new FilePickerFileType("Playlist"){ Patterns = Array.ConvertAll(MediaUtils.PlaylistSupportedExtensions, f => $"*{f}") },
+                new FilePickerFileType("All") { Patterns = ["*.*"] }
+            ]
+            });
+
+            if (files == null || files.Count == 0) return;
+            MediaUtils.LoadPlaylist(files[0].Path.LocalPath);
+        };
 
         // --- DRAG AND DROP --- //
         DragDrop.SetAllowDrop(this, true);
@@ -77,7 +105,7 @@ public partial class MainWindow : Window
     {
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Abrir video",
+            Title = "Open video",
             AllowMultiple = true,
             FileTypeFilter =
             [
@@ -94,7 +122,7 @@ public partial class MainWindow : Window
     {
         var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
-            Title = "Abrir carpeta",
+            Title = "Open folder",
             AllowMultiple = false
         });
 

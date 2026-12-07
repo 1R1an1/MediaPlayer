@@ -32,6 +32,8 @@ public class KeyBindings
     public Action ExitFullscreen;
     public Action NextAudioTrack;
     public Action TogglePlaylist;
+    public Action LoadPlaylist;
+    public Action SavePlaylist;
     public Action Quit;
 
     public KeyBindings()
@@ -67,6 +69,9 @@ public class KeyBindings
         Bind(Key.Escape, KeyModifiers.None, () => ExitFullscreen?.Invoke());
         Bind(Key.C, KeyModifiers.None, () => TogglePlaylist?.Invoke());
         Bind(Key.Q, KeyModifiers.None, () => Quit?.Invoke());
+
+        Bind(Key.S, KeyModifiers.Control, () => SavePlaylist?.Invoke());
+        Bind(Key.P, KeyModifiers.Control, () => LoadPlaylist?.Invoke());
     }
 
     public void Bind(Key key, KeyModifiers modifiers, Action callback)

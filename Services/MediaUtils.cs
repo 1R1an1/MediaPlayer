@@ -20,6 +20,8 @@ public static class MediaUtils
         [".mp4", ".mkv", ".webm", ".avi", ".mov", ".m4v", ".wmv",
          ".m4a", ".m4b", ".mka", ".wma", ".mp3", ".flac", ".ogg", ".opus"];
 
+    public static readonly string[] PlaylistSupportedExtensions = [".m3u", ".m3u8"];
+
     public static bool IsMediaFile(string path)
         => Array.IndexOf(SupportedExtensions, Path.GetExtension(path).ToLowerInvariant()) >= 0;
 
@@ -40,6 +42,13 @@ public static class MediaUtils
         int? count = files?.Count();
         if (count == null || count < 1) return;
         App.Playlist.Add(files.Where(IsMediaFile).OrderBy(f => f));
+    }
+
+    public static void LoadPlaylist(string playlistPath)
+    {
+        if (Array.IndexOf(PlaylistSupportedExtensions, Path.GetExtension(playlistPath).ToLowerInvariant()) < 0) return;
+        var list = File.ReadAllLines(playlistPath).Select(l => l.Trim()).Where(l => !string.IsNullOrWhiteSpace(l) && !l.StartsWith('#')).Select(l => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(playlistPath), l)));
+        LoadPaths(list);
     }
 
     private static IEnumerable<string> EnumerateFiles(IEnumerable<string> paths)
