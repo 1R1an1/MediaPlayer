@@ -50,7 +50,7 @@ public static class MediaUtils
     {
         if (!IsPlaylistFile(playlistPath) || !File.Exists(playlistPath)) return;
         var list = File.ReadAllLines(playlistPath).Select(l => l.Trim()).Where(l => !string.IsNullOrWhiteSpace(l) && !l.StartsWith('#')).Select(l => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(playlistPath), l)));
-        var files = EnumerateFiles(list).OrderBy(f => f);
+        var files = EnumerateFiles(list);
         if (files.Count() < 1) return;
         App.Playlist.AddPlaylist(files, playlistPath);
     }
