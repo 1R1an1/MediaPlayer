@@ -20,7 +20,8 @@ public class LastState
             ItemsOrder = _playlist.ItemsOrder,
             OriginalPaths = _playlist.OriginalPaths,
             LoopMode = _playlist.LoopMode,
-            Shuffle = _playlist.Shuffle
+            Shuffle = _playlist.Shuffle,
+            PlaylistPath = _playlist.PlaylistPath
         };
 
         set
@@ -31,6 +32,7 @@ public class LastState
             _playlist.OriginalPaths = value.OriginalPaths;
             _playlist.LoopMode = value.LoopMode;
             _playlist.Shuffle = value.Shuffle;
+            _playlist.PlaylistPath = value.PlaylistPath;
         }
     }
 

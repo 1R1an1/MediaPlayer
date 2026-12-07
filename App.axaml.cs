@@ -63,7 +63,12 @@ public partial class App : Application
         Playlist = new PlaylistService() { PlaylistState = lastState.Playlist };
 
         if (haveArgs)
-            MediaUtils.LoadPaths(args);
+        {
+            if (MediaUtils.IsPlaylistFile(args[0]))
+                MediaUtils.LoadPlaylist(args[0]);
+            else
+                MediaUtils.LoadPaths(args);
+        }
 
         Player = new Player() { PlayerState = lastState.Player };
     }

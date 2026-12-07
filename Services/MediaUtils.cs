@@ -24,6 +24,8 @@ public static class MediaUtils
 
     public static bool IsMediaFile(string path)
         => Array.IndexOf(SupportedExtensions, Path.GetExtension(path).ToLowerInvariant()) >= 0;
+    public static bool IsPlaylistFile(string path)
+        => Array.IndexOf(PlaylistSupportedExtensions, Path.GetExtension(path).ToLowerInvariant()) >= 0;
 
     /// <summary>Carga rutas en la playlist, reemplazando el contenido actual.</summary>
     /// <param name="paths">Archivos o carpetas. Las carpetas se expanden recursivamente.</param>
@@ -46,9 +48,11 @@ public static class MediaUtils
 
     public static void LoadPlaylist(string playlistPath)
     {
-        if (Array.IndexOf(PlaylistSupportedExtensions, Path.GetExtension(playlistPath).ToLowerInvariant()) < 0) return;
+        if (!IsPlaylistFile(playlistPath) || !File.Exists(playlistPath)) return;
         var list = File.ReadAllLines(playlistPath).Select(l => l.Trim()).Where(l => !string.IsNullOrWhiteSpace(l) && !l.StartsWith('#')).Select(l => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(playlistPath), l)));
-        LoadPaths(list);
+        var files = EnumerateFiles(list).OrderBy(f => f);
+        if (files.Count() < 1) return;
+        App.Playlist.AddPlaylist(files, playlistPath);
     }
 
     private static IEnumerable<string> EnumerateFiles(IEnumerable<string> paths)

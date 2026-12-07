@@ -10,6 +10,7 @@ public record struct PlaylistState
     public bool Created;
     public IEnumerable<string> OriginalPaths;
     public IEnumerable<int> ItemsOrder;
+    public string PlaylistPath;
     public int CurrentIndex;
     public LoopMode LoopMode;
     public bool Shuffle;
@@ -20,6 +21,7 @@ public class PlaylistPublicState
     public bool Created = false;
     public IEnumerable<string> OriginalPaths;
     public IEnumerable<int> ItemsOrder;
+    public string PlaylistPath;
     public int CurrentIndex;
     public LoopMode LoopMode;
     public bool Shuffle;

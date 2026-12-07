@@ -3,7 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using MediaPlayer.Models;
 
@@ -23,6 +25,7 @@ public class PlaylistService
 
     private readonly List<PlaylistItem> _originalItems = new();
     private readonly ObservableCollection<PlaylistItem> _items = new();
+    private string _playlistLoadedPath;
     private int _currentIndex = -1;
     private LoopMode _loopMode = LoopMode.None;
     private bool _shuffle;
@@ -74,14 +77,20 @@ public class PlaylistService
 
     public PlaylistState PlaylistState
     {
-        get => new() { Created = true, ItemsOrder = _items.Select(item => _originalItems.IndexOf(item)), CurrentIndex = _currentIndex, LoopMode = _loopMode, OriginalPaths = _originalItems.Select(i => i.Path), Shuffle = _shuffle };
+        get => new() { Created = true, ItemsOrder = _items.Select(item => _originalItems.IndexOf(item)), CurrentIndex = _currentIndex, LoopMode = _loopMode, OriginalPaths = _originalItems.Select(i => i.Path), Shuffle = _shuffle, PlaylistPath = _playlistLoadedPath };
         set
         {
             if (!value.Created) return;
 
             _originalItems.Clear();
             _items.Clear();
+            _playlistLoadedPath = value.PlaylistPath;
 
+            // if (value.PlaylistPath != null)
+            // {
+            //     var list = File.ReadAllLines(value.PlaylistPath).Select(l => l.Trim()).Where(l => !string.IsNullOrWhiteSpace(l) && !l.StartsWith('#')).Select(l => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(value.PlaylistPath), l)));
+            //     value.OriginalPaths = list;
+            // }
             if (value.OriginalPaths != null && value.ItemsOrder != null)
             {
                 foreach (string p in value.OriginalPaths)
@@ -89,6 +98,13 @@ public class PlaylistService
 
                 foreach (int i in value.ItemsOrder)
                     _items.Add(_originalItems[i]);
+
+                // if (_items.Count > _originalItems.Count || _items.Count < _originalItems.Count)
+                // {
+                //     _items.Clear();
+                //     foreach (var i in _originalItems)
+                //         _items.Add(i);
+                // }
             }
 
             _loopMode = value.LoopMode;
@@ -125,9 +141,15 @@ public class PlaylistService
 
     public void AddNew(IEnumerable<string> paths)
     {
+        _playlistLoadedPath = null;
         Clear();
         Add(paths);
         SetCurrent(CurrentIndex);
+    }
+    public void AddPlaylist(IEnumerable<string> paths, string usedPlaylistPath)
+    {
+        AddNew(paths);
+        _playlistLoadedPath = usedPlaylistPath;
     }
 
     public void RemoveAt(int index)
