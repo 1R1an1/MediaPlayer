@@ -28,6 +28,7 @@ Controles en tema oscuro sobre el reproductor, integraci√≥n con el escritorio v√
 
 - Video: `.mp4` `.mkv` `.webm` `.avi` `.mov` `.m4v` `.wmv`
 - Audio: `.m4a` `.m4b` `.mka` `.wma` `.mp3` `.flac` `.ogg` `.opus`
+- Playlist: `.m3u` `.m3u8`
 
 ---
 
@@ -52,7 +53,7 @@ Uso:
 
 ```bash
 mp                              # Abre la GUI
-mp video.mkv ~/carpeta          # Abre la app con los archivos/carpetas seleccionados
+mp video.mkv ~/carpeta          # Abre la app con los archivos/carpetas seleccionados, o con una playlist 
 mp --nogui                      # Utiliza la TUI basica en lugar de la GUI
 mp --tui                        # Utiliza la TUI completa en lugar de la GUI
 ```
@@ -134,6 +135,8 @@ Requiere tener `yt-dlp`, `ffmpeg` y `python-mutagen` instalados.
 | Mostrar / ocultar cola   | `C`                | GUI      |
 | Abrir archivos           | `Ctrl + O`         | GUI      |
 | Abrir carpeta            | `Ctrl + Shift + O` | GUI      |
+| Cargar playlist          | `Ctrl + P`         | GUI      |
+| Guardar playlist         | `Ctrl + S`         | GUI      |
 | Salir                    | `Q`                | GUI, TUI |
 
 ---

@@ -28,6 +28,7 @@ Dark-themed controls over the player, desktop integration via MPRIS2 (GNOME, KDE
 
 - Video: `.mp4` `.mkv` `.webm` `.avi` `.mov` `.m4v` `.wmv`
 - Audio: `.m4a` `.m4b` `.mka` `.wma` `.mp3` `.flac` `.ogg` `.opus`
+- Playlist: `.m3u` `.m3u8`
 
 ---
 
@@ -52,7 +53,7 @@ Usage:
 
 ```bash
 mp                              # Opens the GUI
-mp video.mkv ~/folder           # Opens the app with selected files/folders
+mp video.mkv ~/folder           # Opens the app with selected files/folders or playlist
 mp --nogui                      # Uses the basic TUI instead of the GUI
 mp --tui                        # Uses the full TUI instead of the GUI
 ```
@@ -134,6 +135,8 @@ Requires `yt-dlp`, `ffmpeg`, and `python-mutagen` to be installed.
 | Show / hide queue | `C`                | GUI      |
 | Open files        | `Ctrl + O`         | GUI      |
 | Open folder       | `Ctrl + Shift + O` | GUI      |
+| Load Playlist     | `Ctrl + P`         | GUI      |
+| Save Playlist     | `Ctrl + S`         | GUI      |
 | Exit              | `Q`                | GUI, TUI |
 
 ---
